@@ -2758,3 +2758,99 @@ body:has(.farmer-market-layout) .shell{width:100%;max-width:none;padding:22px ma
 @media(max-width:760px){.profile-content-grid{grid-template-columns:minmax(0,1fr)}.profile-account-panel{grid-row:auto}.profile-page{padding-top:0}}
 @media(max-width:480px){.profile-page-heading{align-items:flex-start}.profile-role-badge{padding:6px 9px;font-size:9px}.profile-panel{padding:17px}.profile-fields-grid{grid-template-columns:minmax(0,1fr)}.profile-field-wide{grid-column:auto}.profile-edit-picture-row{align-items:center}.profile-edit-avatar{width:66px;height:66px}.profile-picture-action-buttons{gap:5px}.app-toast{right:12px;bottom:14px;font-size:11px}.qr-payment-group{padding:9px}.payment-qr{width:106px;height:106px}}
 
+/* Compact dashboard navigation and catalog layout for phones. */
+@media(max-width:600px){
+  body:has(.topbar){overflow-x:hidden}
+  body:has(.topbar) .topbar{position:sticky;top:0;z-index:40}
+  body:has(.topbar) .topbar-inner{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:40px 36px;
+    align-items:center;gap:2px 8px;width:calc(100% - 24px);min-height:0;padding:5px 0 4px
+  }
+  body:has(.topbar) .brand{grid-column:1;grid-row:1;gap:6px;min-width:0;font-size:18px;white-space:nowrap}
+  body:has(.topbar) .brand .logo{display:block;width:28px;height:28px;border-radius:7px}
+  body:has(.topbar) .brand .logo img{display:block;width:100%;height:100%;object-fit:contain}
+  body:has(.topbar) .nav-user{grid-column:2;grid-row:1;gap:7px}
+  body:has(.topbar) .nav-user .avatar{width:30px;height:30px;flex:none}
+  body:has(.topbar) .nav-user .btn.ghost{display:grid;place-items:center;width:32px;height:32px;padding:0!important}
+  body:has(.topbar) .nav-user .btn.ghost .ic{display:inline-flex;width:15px;height:15px}
+  body:has(.topbar) .nav-user .btn.ghost .ic svg{width:15px;height:15px}
+  body:has(.topbar) .nav-tabs{
+    grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:2px;
+    width:100%;min-width:0;margin:0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch
+  }
+  body:has(.topbar) .nav-tabs::-webkit-scrollbar{display:none}
+  body:has(.topbar) .nav-tabs .tab{
+    display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-width:52px;padding:4px 5px;font-size:9px;line-height:1.1;white-space:nowrap
+  }
+  body:has(.topbar) .nav-tabs .tab .ic{display:flex;width:14px;height:14px}
+  body:has(.topbar) .nav-tabs .tab svg{width:14px;height:14px}
+  body:has(.topbar) .nav-tabs .tab.active::after{left:22%;right:22%;bottom:0}
+  body:has(.topbar) .shell{width:calc(100% - 24px);padding:16px 0 42px}
+  body:has(.consumer-market-layout) .shell,
+  body:has(.farmer-market-layout) .shell{width:100%;padding:12px 12px 42px}
+  .consumer-market-layout,.farmer-market-layout{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:0}
+  .consumer-sidebar,.farmer-sidebar{
+    position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+    gap:6px 12px;min-width:0;padding:11px;border:0;border-radius:8px;background:#f7f8fb
+  }
+  .consumer-side-search,.consumer-side-toggles,.farmer-sidebar .consumer-side-search,
+  .farmer-sidebar .farmer-add-button,.farmer-sidebar .farmer-stock-toggle{grid-column:1/-1}
+  .consumer-side-search,.consumer-side-toggles{margin:0 0 3px}
+  .consumer-side-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .consumer-toggle-row{min-width:0;gap:6px;font-size:11px}
+  .consumer-filter-section{min-width:0;padding:4px 0}
+  .consumer-filter-section summary{font-size:12px}
+  .consumer-filter-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding-top:7px}
+  .consumer-filter-options label{min-width:0;gap:5px;font-size:10px;line-height:1.25}
+  .farmer-sidebar .farmer-add-button{min-height:36px;margin:0 0 2px}
+  .farmer-sidebar .farmer-stock-toggle{margin:0 2px 2px}
+  .farmer-sidebar-summary{font-size:10px}
+  .consumer-catalog,.farmer-catalog{min-width:0;width:100%}
+  .consumer-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin:0 1px 9px;color:#68716b;font-size:11px}
+  .consumer-results-head a{flex:none;color:#38613c;font-weight:700}
+  .consumer-grid,.farmer-grid{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:11px;width:100%}
+  .consumer-product-card{
+    grid-template-columns:minmax(112px,38%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+    width:100%;height:auto;min-height:210px;max-height:none;aspect-ratio:auto
+  }
+  .consumer-product-gallery{grid-column:1;grid-row:1;align-self:stretch;min-height:0;margin:8px 0 8px 8px}
+  .consumer-product-image{width:100%;height:auto;min-height:0;flex:1;padding:7px}
+  .consumer-product-image img{width:100%;height:100%;object-fit:contain}
+  .consumer-product-card>.consumer-favourite{top:9px;right:auto;left:9px;width:30px;height:30px;font-size:20px}
+  .consumer-product-info{grid-column:2;grid-row:1;display:flex;min-width:0;justify-content:center;gap:0;padding:12px 10px}
+  .consumer-product-info h2{padding-right:25px;font-size:14px;line-height:1.2}
+  .consumer-product-price{margin:7px 0}
+  .consumer-product-price strong{font-size:24px}
+  .consumer-farm-line{flex-wrap:wrap;gap:3px 5px;font-size:9px}
+  .consumer-farm-line strong{max-width:100%;font-size:9px}
+  .consumer-size-line{font-size:9px}
+  .consumer-product-actions{gap:6px;margin-top:9px}
+  .consumer-product-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .consumer-product-buttons .consumer-add-button,.consumer-buy-now{height:31px;padding-inline:4px;font-size:8px}
+  .consumer-product-card .consumer-add-button>span{white-space:normal;text-align:center}
+  .farmer-catalog-heading{align-items:flex-end;gap:8px;margin-bottom:11px}
+  .farmer-catalog-heading h1{font-size:22px}
+  .farmer-catalog-heading p{font-size:10px}
+  .farmer-listing-count{max-width:38%;white-space:normal;text-align:right}
+  .farmer-product-card{grid-template-columns:minmax(112px,38%) minmax(0,1fr);height:auto;min-height:174px;max-height:none}
+  .farmer-product-card .consumer-product-gallery{grid-column:1;grid-row:1;margin:8px 0 8px 8px}
+  .farmer-product-card .consumer-product-info{grid-column:2;grid-row:1;min-width:0;padding:11px 9px}
+  .farmer-product-card .consumer-product-info h2{font-size:13px}
+  .farmer-card-actions{grid-template-columns:minmax(0,1fr) 34px;gap:5px;margin-top:8px}
+  .farmer-remove-button{width:34px;height:30px}
+}
+@media(max-width:380px){
+  body:has(.topbar) .topbar-inner{width:calc(100% - 18px)}
+  body:has(.topbar) .brand{gap:5px;font-size:16px}
+  body:has(.topbar) .brand .logo{width:25px;height:25px}
+  body:has(.topbar) .nav-tabs .tab{min-width:48px;padding-inline:3px;font-size:8px}
+  body:has(.consumer-market-layout) .shell,body:has(.farmer-market-layout) .shell{padding-inline:9px}
+  .consumer-sidebar,.farmer-sidebar{padding:9px;column-gap:8px}
+  .consumer-product-card,.farmer-product-card{grid-template-columns:minmax(102px,36%) minmax(0,1fr)}
+  .consumer-product-info{padding-inline:8px}
+  .consumer-product-price strong{font-size:22px}
+  .consumer-product-buttons .consumer-add-button,.consumer-buy-now{font-size:7px}
+}
+
