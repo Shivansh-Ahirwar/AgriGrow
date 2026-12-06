@@ -1650,7 +1650,8 @@ body:has(.field-home) .footer-bottom .creator-credit{color:rgba(245,245,235,.68)
 @media(max-width:650px){.field-home{min-height:100svh}.field-card{min-height:100svh}.field-header{height:65px;inset-inline:7%}.field-brand{font-size:20px}.field-nav{gap:12px}.field-nav a:not(.field-cart){display:none}.field-hero{min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:94px 7% 112px;gap:28px}.field-copy h1{font-size:clamp(36px,10vw,48px)}.field-copy p{font-size:13px}.desktop-break{display:none}.field-actions{gap:8px}.field-button{min-width:0;flex:1;padding:10px 9px;font-size:11px}.field-gallery{width:100%;height:290px;flex:none}.field-photo-tomatoes{width:68%;height:100%}.field-photo-farm{width:57%;height:79%;top:-8%}.field-photo-seedling{width:49%;height:62%;right:8%;top:23%}.field-note{right:16%;bottom:5.4%;font-size:9px}.field-scroll{right:5%;bottom:4%;font-size:31px}}
 
 /* Account page in the AgriGrow landing page style */
-body:has(.login-wrap){background:#1c3a2c}
+body:has(.login-wrap){background:#1c3a2c;overflow-y:auto;overscroll-behavior-y:contain}
+body:has(.login-wrap){scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 body:has(.login-wrap) #app{min-height:100vh}
 .shell:has(.login-wrap){width:100%;max-width:none;min-height:100vh;padding:0;display:block}
 .login-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,.78fr);align-items:stretch;gap:0;width:100%;min-height:100vh;margin:0;padding:108px 7.1% 5.5vh;border:0;border-radius:0;background:#f5f5eb;box-shadow:none}
@@ -2857,11 +2858,14 @@ body:has(.farmer-market-layout) .shell{width:100%;max-width:none;padding:22px ma
 /* First-visit brand screen and the requested phone hero offset. */
 .site-splash{
   position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:14px;
-  background:#fbfaf1;color:#24563b;font:700 24px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.04em;
+  background:#fff;color:#24563b;font:700 24px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.04em;
   animation:agrigrow-splash-exit 1.35s ease-in-out both
 }
-.site-splash img{display:block;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 9px 17px rgba(36,86,59,.16))}
+.site-splash img{display:block;width:92px;height:92px;object-fit:contain}
 @keyframes agrigrow-splash-exit{0%,72%{opacity:1}100%{opacity:0}}
+.shell:has(.login-wrap){height:auto;min-height:100vh;overflow:visible}
+.login-wrap{min-height:100vh;height:auto;overflow:visible}
 @media(max-width:700px){body:has(.field-home) .field-home{display:flow-root}.field-hero.eco-hero{margin-top:3cm}}
+@media(max-width:650px){.shell:has(.login-wrap){height:auto;min-height:100vh;overflow:visible}.login-wrap{height:auto;min-height:100vh;overflow:visible}}
 @media(prefers-reduced-motion:reduce){.site-splash{animation-duration:.35s}}
 

@@ -1,6 +1,6 @@
 // AgriGrow website — hash router + views (vanilla JS)
 const app = document.getElementById('app');
-let introSplashStarted = false;
+let reloadSplashPlayed = false;
 
 const STATUS_LABEL = { pending_payment:'Awaiting payment verification', paid:'Payment received', scheduled:'Preparing', out_for_delivery:'Shipped', delivered:'Delivered', cancelled:'Cancelled' };
 const FARMER_CATEGORY_OPTIONS = [['Vegetables','vegetables'],['Fruit','fruit'],['Herbs','herbs'],['Grains','grains']];
@@ -990,19 +990,11 @@ function bindProfile(){
 function render(){
   const { path, params } = parseRoute();
   const u = Store.getUser();
-  if((path === '/' || path === '') && !u && !introSplashStarted){
-    let hasSeenIntro = false;
-    try{ hasSeenIntro = sessionStorage.getItem('agrigrow.intro-seen') === '1'; }catch{}
-    if(!hasSeenIntro){
-      introSplashStarted = true;
-      try{ sessionStorage.setItem('agrigrow.intro-seen','1'); }catch{}
-      app.innerHTML = `<section class="site-splash" role="status" aria-label="AgriGrow is opening"><img src="assets/agrigrow-favicon.png" alt=""/><span>AgriGrow</span></section>`;
-      window.setTimeout(()=>{
-        const currentPath = parseRoute().path;
-        if(currentPath === '/' || currentPath === '') render();
-      }, 1350);
-      return;
-    }
+  if(!reloadSplashPlayed){
+    reloadSplashPlayed = true;
+    app.innerHTML = `<section class="site-splash" role="status" aria-label="AgriGrow is opening"><img src="assets/agrigrow-favicon.png" alt="AgriGrow"/></section>`;
+    window.setTimeout(()=>render(), 1350);
+    return;
   }
   let html = '', tab = null, after = ()=>{};
   if(path === '/' || path === ''){
