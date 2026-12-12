@@ -44,6 +44,7 @@ const I = {
   arrow:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
   arrowLeft:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
   pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  user:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>`,
   calendar:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
   wallet:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>`,
   zap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
@@ -60,7 +61,7 @@ function withShell(html, activeTab){
     ...(u.role==='consumer'?[{key:'cart',label:`Cart (${Store.getCart().reduce((n,i)=>n+(+i.qtyKg||0),0)})`,icon:'cart',href:'#/cart'}]:[]),
     {key:'trace', label:'Trace', icon:'scan', href:'#/trace'},
     {key:'orders', label:'Orders', icon:'package', href:'#/orders'},
-    {key:'profile', label:'Profile', icon:'home', href:'#/profile'},
+    {key:'profile', label:'Profile', icon:'user', href:'#/profile'},
   ] : [];
   return `
     <header class="topbar">
@@ -70,7 +71,7 @@ function withShell(html, activeTab){
           <span>AgriGrow</span>
         </a>
         ${u ? `<nav class="nav-tabs">
-          ${tabs.map(t => `<a class="tab ${t.key===activeTab?'active':''}" href="${t.href}">${icon(t.icon)}<span>${t.label}</span></a>`).join('')}
+          ${tabs.map(t => `<a class="tab ${t.key===activeTab?'active':''}" href="${t.href}">${t.key==='profile'?`<span class="nav-profile-avatar" aria-hidden="true">${u.profilePicture?`<img src="${esc(u.profilePicture)}" alt=""/>`:esc(u.name.trim()[0]||'A')}</span>`:icon(t.icon)}<span>${t.label}</span></a>`).join('')}
         </nav>` : ''}
         <div class="nav-spacer"></div>
         ${u ? `
@@ -85,7 +86,7 @@ function withShell(html, activeTab){
                 <a class="profile-edit-link" href="#/profile">Edit profile</a>
               </section>
             </div>
-            <button class="btn ghost" style="padding:9px 14px;font-size:13px" onclick="signOut()">${icon('logout')}<span>Sign out</span></button>
+            <button class="btn ghost logout-button" type="button" aria-label="Sign out" title="Sign out" onclick="signOut()">${icon('logout')}<span>Sign out</span></button>
           </div>
         ` : `<a class="btn sign-in-cta" href="#/login">Login</a>`}
       </div>
@@ -150,7 +151,7 @@ function viewLanding(){
         <a class="field-category-card" href="#/consumer"><img src="assets/farm-staples-grains.webp" alt="Bowls of rice, wheat, and other farm grains"/><span class="category-label">Farm Staples</span></a>
         <a class="field-category-card" href="#/consumer"><img src="assets/seasonal-crops-field.jpeg" alt="A green crop field beneath a bright blue sky"/><span class="category-label">Seasonal Crops</span></a>
       </div></section>
-      <section class="field-final-cta"><div class="field-cta-copy"><span class="field-eyebrow">FRESHER FOOD STARTS HERE</span><h2>Good things grow<br/>when we grow together.</h2><p>A fresh start for farmers and food lovers.</p></div><div class="field-cta-action"><span class="field-cta-mark"><img src="assets/agrigrow-favicon.png" alt=""/></span><a class="field-button" href="#/login">Join AgriGrow</a><small>Sign up to get started</small></div></section>
+      <section class="field-final-cta"><div class="field-cta-copy"><span class="field-eyebrow">FRESHER FOOD STARTS HERE</span><h2>Good things grow<br/>when we grow together.</h2><p>A fresh start for farmers and food lovers.</p></div><div class="field-cta-action"><span class="field-cta-mark"><img src="assets/agrigrow-favicon.png" alt=""/></span><a class="field-button" href="#/login">Join AgriGrow</a></div></section>
     </main>`;
 }
 
@@ -158,7 +159,7 @@ function viewLogin(){
   return withShell(`
     <div class="login-wrap">
       <a class="login-brand" href="#/" aria-label="AgriGrow home"><img src="assets/agrigrow-favicon.png" alt="" />AgriGrow<span class="field-brand-leaf">✦</span></a>
-      <a class="login-back" href="#/" aria-label="Back to homepage">${icon('arrowLeft')}<span>Back to home</span></a>
+      <a class="login-back" href="#/" aria-label="Back to homepage"><svg class="login-back-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back to home</span></a>
       <section class="login-promo">
         <img src="assets/login-farmer-customer.jpeg" alt="Illustration of a farmer and customer sharing a basket of fresh produce" />
         <fieldset class="role-field login-role-field"><legend class="label">Choose how to continue</legend><div class="role-options">
@@ -500,7 +501,7 @@ function openListingDialog(listingId=''){
         <div>
           <label class="label">Photos of your produce</label>
           <div id="photos" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-          <input id="photoInput" type="file" accept="image/*" capture="environment" multiple style="display:none" />
+          <input id="photoInput" type="file" accept="image/*" multiple style="display:none" />
         </div>
         <div><label class="label" for="listingCategory">Category</label><div class="farmer-category-select"><select class="input" id="listingCategory" name="category" required><option value="" disabled ${selectedCategory?'':'selected'}>Choose a category</option>${FARMER_CATEGORY_OPTIONS.map(([label,value])=>`<option value="${value}" ${selectedCategory===value?'selected':''}>${label}</option>`).join('')}</select></div></div>
         <div class="row">

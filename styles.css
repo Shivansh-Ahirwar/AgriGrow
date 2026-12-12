@@ -2145,6 +2145,37 @@ body:has(.login-wrap),body:has(.login-wrap) .shell:has(.login-wrap){background:#
 .email-login-form{margin-top:28px}
 @media(max-width:850px){.login-wrap{width:min(calc(100% - 40px),720px);min-height:0;padding:78px 28px 32px;grid-template-columns:1fr;gap:12px}.login-promo>img{height:clamp(253px,42vw,363px)}.login-panel{max-width:520px;padding:12px 24px 20px}}
 @media(max-width:650px){.login-wrap{width:100%;min-height:100vh;margin:0;padding:76px 18px 30px;gap:6px;border:0;border-radius:0;box-shadow:none}.login-brand{top:23px;left:20px}.login-back{top:18px;right:16px}.login-promo{gap:8px}.login-promo>img{height:clamp(209px,60.5vw,275px)}.login-role-field .role-options{gap:8px}.login-role-field .role-option-card{min-height:54px;justify-content:center}.login-panel{max-width:none;padding:24px 8px 8px}.login-panel-heading h2{font-size:34px}.email-login-form{margin-top:21px}}
+@media(max-width:650px){.login-back{top:18px;left:16px;right:auto;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#3f681b}.login-back:hover{background:transparent;transform:none}.login-back span{display:none}.login-back .login-back-chevron{width:25px;height:25px}}
+@media(max-width:650px){.login-wrap{position:relative;top:-0.7cm;padding-top:calc(76px - 1cm);padding-bottom:calc(30px + 1cm);transform:none}}
+.nav-user .logout-button{width:38px;height:38px;min-height:38px;padding:0!important;border-radius:50%;gap:0}
+.nav-user .logout-button span{display:none}
+.nav-user .logout-button svg{width:17px;height:17px;flex:none}
+.nav-tabs .nav-profile-avatar{display:grid;width:24px;height:24px;flex:none;place-items:center;overflow:hidden;border:1.5px solid #d8e5d3;border-radius:50%;background:#5c9227;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.nav-tabs .nav-profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){body:has(.topbar) .nav-tabs .nav-profile-avatar{width:22px;height:22px}}
+@media(max-width:600px){body:has(.topbar) .nav-user .logout-button{width:32px;height:32px;min-height:32px;padding:0!important}}
+/* Use the same edited footer layout everywhere the shared footer appears. */
+.site-footer{display:block;min-height:0;margin-top:0;padding:0 max(5%,calc((100% - 1240px)/2));border-top:1px solid rgba(245,245,235,.14);background:#1c3a2c;color:#dce8d2}
+.site-footer .footer-inner{display:block;width:min(100% - 48px,1160px);margin-inline:auto;padding:0;transform:none;color:#dce8d2;font-size:inherit}
+.footer-main{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(150px,.7fr));gap:clamp(24px,5vw,72px);align-items:start;padding:42px 0 30px}
+.footer-brand,.footer-links h2{color:#f2f6e9}
+.footer-about p,.footer-links a{color:#c8d8bd}
+.footer-about p{max-width:360px}
+.footer-links{justify-items:start;gap:10px}
+.footer-links h2{justify-self:start;margin:0 0 4px;padding:0;text-align:left}
+.footer-links a{justify-self:start;margin:0;padding:0;text-align:left}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-color:#45634a;color:#b8cbb0}
+.footer-bottom .creator-credit{color:#c8d8bd}
+.footer-bottom .creator-credit strong{color:#c5ed83}
+@media(max-width:600px){
+  .site-footer{padding-inline:6%}
+  .site-footer .footer-inner{width:100%}
+  .footer-main{grid-template-columns:1fr 1fr;gap:24px 18px;padding:30px 0 22px}
+  .footer-about{grid-column:1/-1}
+  .footer-about p{max-width:100%;margin-top:11px}
+  .footer-links{gap:9px}
+  .footer-bottom{display:grid;grid-template-columns:1fr;gap:8px;padding:13px 0;text-align:left}
+}
 .shell:has(.login-wrap){display:flex;align-items:center;justify-content:center;height:100vh;min-height:100vh;overflow:hidden}
 .login-wrap{height:min(660px,calc(100vh - 62px));min-height:0;margin:0 auto;transform:translateY(19px)}
 @media(max-height:760px) and (min-width:651px){.login-wrap{height:calc(100vh - 62px);padding-top:70px;padding-bottom:24px;gap:30px}.login-promo>img{height:min(39vh,300px)}.login-panel{padding-top:8px;padding-bottom:8px}.email-login-form{gap:12px;margin-top:20px}.email-login-form .input{height:44px}}
@@ -2793,18 +2824,19 @@ body:has(.farmer-market-layout) .shell{width:100%;max-width:none;padding:22px ma
   body:has(.farmer-market-layout) .shell{width:100%;padding:12px 12px 42px}
   .consumer-market-layout,.farmer-market-layout{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;padding:0}
   .consumer-sidebar,.farmer-sidebar{
-    position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;
+    position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;
     gap:6px 12px;min-width:0;padding:11px;border:0;border-radius:8px;background:#f7f8fb
   }
   .consumer-side-search,.consumer-side-toggles,.farmer-sidebar .consumer-side-search,
   .farmer-sidebar .farmer-add-button,.farmer-sidebar .farmer-stock-toggle{grid-column:1/-1}
   .consumer-side-search,.consumer-side-toggles{margin:0 0 3px}
   .consumer-side-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .consumer-toggle-row{min-width:0;gap:6px;font-size:11px}
-  .consumer-filter-section{min-width:0;padding:4px 0}
+  .consumer-toggle-row{min-width:0;justify-content:flex-start;gap:6px;font-size:11px;text-align:left}
+  .consumer-filter-section{min-width:0;align-self:start;padding:4px 0;text-align:left}
+  .consumer-filter-section summary{width:100%;text-align:left}
   .consumer-filter-section summary{font-size:12px}
   .consumer-filter-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding-top:7px}
-  .consumer-filter-options label{min-width:0;gap:5px;font-size:10px;line-height:1.25}
+  .consumer-filter-options label{min-width:0;justify-content:flex-start;gap:5px;font-size:10px;line-height:1.25;text-align:left}
   .farmer-sidebar .farmer-add-button{min-height:36px;margin:0 0 2px}
   .farmer-sidebar .farmer-stock-toggle{margin:0 2px 2px}
   .farmer-sidebar-summary{font-size:10px}
@@ -2866,6 +2898,36 @@ body:has(.farmer-market-layout) .shell{width:100%;max-width:none;padding:22px ma
 .shell:has(.login-wrap){height:auto;min-height:100vh;overflow:visible}
 .login-wrap{min-height:100vh;height:auto;overflow:visible}
 @media(max-width:700px){body:has(.field-home) .field-home{display:flow-root}.field-hero.eco-hero{margin-top:3cm}}
+/* Smaller decorative produce artwork on the phone landing page. */
+@media(max-width:700px){
+  .eco-hero-content{transform:translateY(-1.5cm)}
+  .eco-hero-button,.eco-hero-dots{transform:translateY(1cm)}
+  .eco-promise{min-height:calc(78px + 0.9cm)}
+  .eco-leaves{width:133px;height:102px}
+  .eco-corn-mascot{left:50%;width:91px;height:91px;bottom:-45px;transform:translateX(-50%)}
+  .eco-carrots{width:123px;height:140px;left:-34px;bottom:calc(-65px + 0.2cm)}
+  .eco-garlic{width:83px;height:91px;top:calc(-30px - 2cm);left:6px}
+  .eco-fruit-platter{width:102px;right:-50px;top:calc(50% - 2cm)}
+  .eco-cauliflower{width:90px;height:70px;right:-7px;top:calc(24px - 3.8cm)}
+  .eco-broccoli{width:112px;height:119px;right:-28px;bottom:-49px}
+}
+/* Align footer content consistently across the landing page. */
+body:has(.field-home) .site-footer{padding-bottom:0!important}
+body:has(.field-home) .site-footer .footer-inner{transform:none;width:min(100% - 48px,1160px);margin-inline:auto}
+body:has(.field-home) .footer-main{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(150px,.7fr));gap:clamp(24px,5vw,72px);align-items:start;padding:42px 0 30px}
+body:has(.field-home) .footer-about p{max-width:360px}
+body:has(.field-home) .footer-links{justify-items:start;gap:10px}
+body:has(.field-home) .footer-links h2{justify-self:start;margin:0 0 4px;padding:0;text-align:left}
+body:has(.field-home) .footer-links a{justify-self:start;margin:0;padding:0;text-align:left}
+body:has(.field-home) .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}
+@media(max-width:600px){
+  body:has(.field-home) .site-footer .footer-inner{width:calc(100% - 40px)}
+  body:has(.field-home) .footer-main{grid-template-columns:1fr 1fr;gap:24px 18px;padding:30px 0 22px}
+  body:has(.field-home) .footer-about{grid-column:1/-1}
+  body:has(.field-home) .footer-about p{max-width:100%;margin-top:11px}
+  body:has(.field-home) .footer-links{gap:9px}
+  body:has(.field-home) .footer-bottom{display:grid;grid-template-columns:1fr;gap:8px;padding:13px 0;text-align:left}
+}
 @media(max-width:650px){.shell:has(.login-wrap){height:auto;min-height:100vh;overflow:visible}.login-wrap{height:auto;min-height:100vh;overflow:visible}}
 @media(prefers-reduced-motion:reduce){.site-splash{animation-duration:.35s}}
 
