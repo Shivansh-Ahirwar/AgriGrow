@@ -84,9 +84,9 @@ function withShell(html, activeTab){
                 <div class="profile-popover-role">${u.role==='farmer'?'Farmer':'Consumer'}</div>
                 <div class="profile-popover-email">${esc(u.email)}</div>
                 <a class="profile-edit-link" href="#/profile">Edit profile</a>
+                <button class="profile-signout-button" type="button" onclick="signOut()">${icon('logout')}<span>Sign out</span></button>
               </section>
             </div>
-            <button class="btn ghost logout-button" type="button" aria-label="Sign out" title="Sign out" onclick="signOut()">${icon('logout')}<span>Sign out</span></button>
           </div>
         ` : `<a class="btn sign-in-cta" href="#/login">Login</a>`}
       </div>
