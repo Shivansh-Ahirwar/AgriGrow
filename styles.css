@@ -2174,6 +2174,8 @@ body:has(.topbar) .nav-tabs .tab[href="#/profile"] .ic svg{width:17px;height:17p
 body:has(.topbar) .nav-user .avatar,body:has(.topbar) .nav-user .logout-button{width:1cm;height:1cm;min-width:1cm;min-height:1cm;flex:none;border-radius:.5cm}
 body:has(.topbar) .nav-user .logout-button{padding:0!important}
 @media(max-width:600px){body:has(.topbar) .nav-user .logout-button{width:1cm;height:1cm;min-width:1cm;min-height:1cm;border-radius:.5cm}}
+@media(max-width:600px){body:has(.consumer-market-layout) .shell,body:has(.farmer-market-layout) .shell{padding-top:calc(12px + 2cm)}}
+body:has(.topbar) .nav-user .logout-button:hover,body:has(.topbar) .nav-user .logout-button:focus-visible{border-radius:.5cm;background:#75a82e;color:#fff;box-shadow:none;transform:none}
 /* Use the same edited footer layout everywhere the shared footer appears. */
 .site-footer{display:block;min-height:0;margin-top:0;padding:0 max(5%,calc((100% - 1240px)/2));border-top:1px solid rgba(245,245,235,.14);background:#1c3a2c;color:#dce8d2}
 .site-footer .footer-inner{display:block;width:min(100% - 48px,1160px);margin-inline:auto;padding:0;transform:none;color:#dce8d2;font-size:inherit}
