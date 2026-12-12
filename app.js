@@ -501,7 +501,8 @@ function openListingDialog(listingId=''){
         <div>
           <label class="label">Photos of your produce</label>
           <div id="photos" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-          <input id="photoInput" type="file" accept="image/*" multiple style="display:none" />
+          <input id="galleryPhotoInput" type="file" accept="image/*" multiple style="display:none" />
+          <input id="cameraPhotoInput" type="file" accept="image/*" capture="environment" multiple style="display:none" />
         </div>
         <div><label class="label" for="listingCategory">Category</label><div class="farmer-category-select"><select class="input" id="listingCategory" name="category" required><option value="" disabled ${selectedCategory?'':'selected'}>Choose a category</option>${FARMER_CATEGORY_OPTIONS.map(([label,value])=>`<option value="${value}" ${selectedCategory===value?'selected':''}>${label}</option>`).join('')}</select></div></div>
         <div class="row">
@@ -527,23 +528,29 @@ function openListingDialog(listingId=''){
   function paintPhotos(){
     const wrap=back.querySelector('#photos');
     wrap.innerHTML=photos.map((photo,index)=>`<div class="photo-thumb"><img src="${photo}" alt="Produce photo"/><div class="x" data-i="${index}" role="button" tabindex="0" aria-label="Remove photo">${I.x}</div></div>`).join('')+
-      `<div class="photo-empty" id="addPhoto" role="button" tabindex="0">${I.camera}<span>${photos.length?'Add another photo':'Add photo'}</span></div>`;
+      `<div class="photo-empty" id="addGalleryPhoto" role="button" tabindex="0">${I.camera}<span>Choose from gallery</span></div>`+
+      `<div class="photo-empty" id="addCameraPhoto" role="button" tabindex="0">${I.camera}<span>Take a photo</span></div>`;
     wrap.querySelectorAll('[data-i]').forEach(button=>{
       const remove=()=>{photos.splice(+button.dataset.i,1);paintPhotos();};
       button.onclick=remove;
       button.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();remove();}};
     });
-    const addPhoto=wrap.querySelector('#addPhoto');
-    addPhoto.onclick=()=>back.querySelector('#photoInput').click();
-    addPhoto.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();back.querySelector('#photoInput').click();}};
+    [['#addGalleryPhoto','#galleryPhotoInput'],['#addCameraPhoto','#cameraPhotoInput']].forEach(([buttonSelector,inputSelector])=>{
+      const addPhoto=wrap.querySelector(buttonSelector),input=back.querySelector(inputSelector);
+      addPhoto.onclick=()=>input.click();
+      addPhoto.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();input.click();}};
+    });
   }
-  back.querySelector('#photoInput').onchange=event=>{
+  const handlePhotoSelection=event=>{
     [...event.target.files].forEach(file=>{
       const reader=new FileReader();
       reader.onload=loadEvent=>{photos.push(loadEvent.target.result);paintPhotos();};
       reader.readAsDataURL(file);
     });
+    event.target.value='';
   };
+  back.querySelector('#galleryPhotoInput').onchange=handlePhotoSelection;
+  back.querySelector('#cameraPhotoInput').onchange=handlePhotoSelection;
   paintPhotos();
 
   const stockField=back.querySelector('[name="stock"]');
