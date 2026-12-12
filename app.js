@@ -71,7 +71,7 @@ function withShell(html, activeTab){
           <span>AgriGrow</span>
         </a>
         ${u ? `<nav class="nav-tabs">
-          ${tabs.map(t => `<a class="tab ${t.key===activeTab?'active':''}" href="${t.href}">${t.key==='profile'?`<span class="nav-profile-avatar" aria-hidden="true">${u.profilePicture?`<img src="${esc(u.profilePicture)}" alt=""/>`:esc(u.name.trim()[0]||'A')}</span>`:icon(t.icon)}<span>${t.label}</span></a>`).join('')}
+          ${tabs.map(t => `<a class="tab ${t.key===activeTab?'active':''}" href="${t.href}">${icon(t.icon)}<span>${t.label}</span></a>`).join('')}
         </nav>` : ''}
         <div class="nav-spacer"></div>
         ${u ? `
