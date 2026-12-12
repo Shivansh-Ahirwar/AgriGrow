@@ -2158,14 +2158,11 @@ body:has(.login-wrap),body:has(.login-wrap) .shell:has(.login-wrap){background:#
 .nav-user .logout-button svg{width:17px;height:17px;flex:none}
 .nav-tabs .nav-profile-avatar{display:grid;width:20px;height:20px;flex:none;place-items:center;align-self:center;overflow:hidden;border:1.5px solid #d8e5d3;border-radius:50%;background:#5c9227;color:#fff;font-size:10px;font-weight:700;line-height:1}
 .nav-tabs .nav-profile-avatar img{display:block;width:100%;height:100%;object-fit:cover}
-body:has(.topbar) .nav-user .avatar,body:has(.topbar) .nav-tabs .nav-profile-avatar{background:#111;color:#fff}
-body:has(.topbar) .nav-user .avatar{border-color:#111}
-body:has(.topbar) .nav-tabs .nav-profile-avatar{border-color:#111}
 body:has(.topbar) .nav-tabs .tab{align-items:center}
-body:has(.topbar) .nav-tabs .tab[href="#/profile"] .ic{display:inline-flex;width:17px;height:17px;color:#111}
+body:has(.topbar) .nav-tabs .tab[href="#/profile"] .ic{display:inline-flex;width:17px;height:17px;color:#536354}
 body:has(.topbar) .nav-tabs .tab[href="#/profile"] .ic svg{width:17px;height:17px}
 @media(max-width:600px){body:has(.topbar) .nav-tabs .nav-profile-avatar{width:16px;height:16px;font-size:8px}}
-@media(max-width:600px){.profile-popover{width:min(8cm,calc(100vw - 24px));min-width:4cm;min-height:4cm;height:auto;right:-6px;top:calc(100% + 8px);padding:20px 16px}}
+@media(max-width:600px){.profile-popover{width:min(5cm,calc(100vw - 24px));min-width:4cm;min-height:4cm;height:auto;right:-6px;top:calc(100% + 8px);padding:20px 16px}}
 @media(max-width:600px){body:has(.topbar) .nav-user .logout-button{width:32px;height:32px;min-height:32px;padding:0!important}}
 /* Use the same edited footer layout everywhere the shared footer appears. */
 .site-footer{display:block;min-height:0;margin-top:0;padding:0 max(5%,calc((100% - 1240px)/2));border-top:1px solid rgba(245,245,235,.14);background:#1c3a2c;color:#dce8d2}
